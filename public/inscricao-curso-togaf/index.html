@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="api-base-url" content="">
+  <meta name="enrollment-endpoint" content="solicitar-inscricao">
+  <meta name="robots" content="index,follow">
+  <title>Inscrição - Curso sobre o Padrão TOGAF® | SE7Ti</title>
+  <meta name="description" content="Solicite contato da SE7Ti para participar da próxima turma do curso oficial sobre o Padrão TOGAF®.">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="enrollment-page">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+  <header class="site-header course-site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://www.se7ti.com.br/" aria-label="SE7Ti - site principal"><img src="../assets/email/logo-se7ti.png" width="319" height="150" alt="SE7Ti"></a>
+      <p class="header-course-name">Curso oficial sobre o <strong>Padrão TOGAF®</strong></p>
+      <a class="button secondary header-cta header-back" href="../folder-curso-togaf/">← Voltar para a descrição do curso</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="enrollment-main">
+    <section class="section">
+      <div class="container enrollment-grid">
+        <div class="enrollment-copy">
+          <p class="eyebrow">Inscrição · próxima turma</p>
+          <h1>Que bom que você quer participar!</h1>
+          <p class="hero-lead">Informe seus dados para que a equipe da SE7Ti entre em contato com você para concluir a inscrição e orientar os próximos passos.</p>
+          <div class="class-summary">
+            <span class="class-summary-label">Próxima turma</span>
+            <strong>1º de março a 19 de abril de 2027</strong>
+            <div class="class-summary-meta"><span>On-line e ao vivo</span><span>30 horas</span></div>
+          </div>
+          <section id="investimento" class="enrollment-pricing" aria-labelledby="pricing-title">
+            <div class="pricing-card">
+              <div class="pricing-copy">
+                <p class="eyebrow">Investimento</p>
+                <h2 id="pricing-title">Escolha a forma de pagamento</h2>
+                <p class="pricing-description">Os vouchers para os exames de Certificação TOGAF® não estão incluídos no valor da formação.</p>
+              </div>
+              <div class="price-options">
+                <div class="payment-card payment-card-installments">
+                  <div class="payment-card-label"><span class="payment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M3 9h18M6.5 15h4"></path></svg></span><span>Cartão, sem juros</span></div>
+                  <p class="price-value installment-price"><span>7x de</span><strong>R$ 355,00</strong></p>
+                  <small>Valor total: R$ 2.485,00</small>
+                </div>
+                <div class="payment-card featured-price">
+                  <div class="payment-card-label"><span class="payment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 4 4-4 4-4-4 4-4Zm-5 6 4 4-4 4-4-4 4-4Zm10 0 4 4-4 4-4-4 4-4Zm-5 6 4 4-4 4-4-4 4-4Z"></path></svg></span><span>Desconto especial à vista</span></div>
+                  <p class="price-value"><strong>R$ 1.900,00</strong></p>
+                  <small>via PIX</small>
+                </div>
+              </div>
+              <p class="fine-print pricing-note">Parcelamentos de 8 a 12 vezes estão disponíveis com taxa de 1,92% ao mês.</p>
+            </div>
+          </section>
+          <div class="enrollment-note"><strong>O que acontece depois?</strong><p>Sua solicitação será enviada por e-mail à equipe da SE7Ti, que entrará em contato para orientar os próximos passos.</p></div>
+        </div>
+
+        <div class="form-card">
+          <form id="course-interest-form" novalidate>
+            <div class="field"><label for="interest-name">Nome</label><input id="interest-name" name="name" type="text" maxlength="120" autocomplete="name" required><p class="field-error" id="name-error"></p></div>
+            <div class="field"><label for="interest-email">E-mail</label><input id="interest-email" name="email" type="email" maxlength="254" autocomplete="email" required><p class="field-error" id="email-error"></p></div>
+            <div class="field"><label for="interest-whatsapp">WhatsApp com código do país</label><input id="interest-whatsapp" name="whatsapp" type="tel" maxlength="40" inputmode="tel" autocomplete="tel" placeholder="+55 21 99999-9999" aria-describedby="whatsapp-help whatsapp-error" required><p class="field-help" id="whatsapp-help">Use + e o código do país. Exemplos: Brasil +55 21 99999-9999, Portugal +351 912 345 678 ou EUA +1 202 555 0123.</p><p class="field-error" id="whatsapp-error"></p></div>
+            <div class="field"><label for="interest-company">Empresa <span class="optional">opcional</span></label><input id="interest-company" name="company" type="text" maxlength="160" autocomplete="organization"></div>
+            <div class="honeypot" aria-hidden="true"><label for="interest-website">Não preencha este campo</label><input id="interest-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="consent-copy">Ao enviar seus dados, a SE7Ti entrará em contato com você para dar encaminhamento à sua inscrição. Consulte a <a href="https://www.se7ti.com.br/_files/ugd/bc7a3b_34c67d408b0647ee845038669d5ea2e0.pdf" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+            <p id="form-error" class="form-message error" role="alert"></p>
+            <button id="submit-interest" class="button primary large full" type="submit">Solicitar minha inscrição</button>
+          </form>
+
+          <section id="interest-success" class="success-state" hidden aria-live="polite">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h2 tabindex="-1">Solicitação enviada!</h2>
+            <p>Agora é com a gente. A equipe da SE7Ti entrará em contato para finalizar sua inscrição e orientar você sobre os próximos passos.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="footer-logo-link" href="https://www.se7ti.com.br/" target="_blank" rel="noopener noreferrer" aria-label="SE7Ti - site oficial"><img src="../assets/email/logo-se7ti.png" width="319" height="150" alt="SE7Ti"></a>
+        <p>Ajudamos você e sua empresa a praticar Arquitetura Corporativa.</p>
+      </div>
+      <section class="footer-contact" aria-labelledby="footer-contact-title">
+        <h2 id="footer-contact-title">Contato</h2>
+        <ul class="footer-contact-list">
+          <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 6.5h18v12H3zM3.5 7l8.5 7 8.5-7"></path></svg></span><div><span class="footer-label">E-mail</span><span>info@se7ti.com.br</span></div></li>
+          <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"></path><path d="M9 8.5c.5 2.5 2 4 4.5 5"></path></svg></span><div><span class="footer-label">WhatsApp</span><a href="https://wa.me/5521976479115" target="_blank" rel="noopener noreferrer">+55 (21) 97647-9115</a></div></li>
+          <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"></path><circle cx="12" cy="9" r="2.3"></circle></svg></span><div><span class="footer-label">Endereço</span><address>Praia de Botafogo, 501<br>Torre Pão de Açúcar, sala 101<br>Rio de Janeiro - CEP: 22250-040</address></div></li>
+        </ul>
+      </section>
+      <section class="footer-social" aria-labelledby="footer-social-title">
+        <h2 id="footer-social-title">Acompanhe a SE7Ti</h2>
+        <div class="footer-social-links">
+          <a href="https://www.linkedin.com/company/1201579/admin/dashboard/" target="_blank" rel="noopener noreferrer" aria-label="SE7Ti no LinkedIn"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.5 9v9M6.5 6.5v.1M10.5 18v-5.2c0-2.2 1.4-3.8 3.5-3.8 2.2 0 3.5 1.5 3.5 3.8V18M10.5 9v9"></path></svg></span><span>LinkedIn</span></a>
+          <a href="https://www.udemy.com/user/se7ti-tecnologia-e-inovacao/" target="_blank" rel="noopener noreferrer" aria-label="SE7Ti na Udemy"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m7 7 5-3 5 3M8 9v5.5a4 4 0 0 0 8 0V9"></path></svg></span><span>Udemy</span></a>
+        </div>
+      </section>
+    </div>
+    <div class="container footer-bottom"><span>TOGAF® é marca registrada do The Open Group.</span><span>© 2026 SE7Ti</span></div>
+  </footer>
+  <script type="module" src="../js/course-enrollment.js"></script>
+</body>
+</html>

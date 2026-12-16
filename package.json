@@ -1,0 +1,14 @@
+{
+  "name": "se7ti-hotsite-curso-togaf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hotsite independente do curso TOGAF da SE7Ti",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "npm test && npm run build"
+  }
+}
