@@ -141,20 +141,29 @@
 .enrollment-page #submit-interest:hover{background:#147323;box-shadow:0 10px 24px rgba(26,133,43,.27)}
 @media(max-width:480px){.enrollment-page .class-summary{margin-top:26px;padding:19px 18px}.enrollment-page .class-summary-meta{align-items:flex-start;flex-direction:column;gap:3px}.enrollment-page .class-summary-meta span+span::before{display:none}.enrollment-page .enrollment-note{margin-top:28px}}
 
-/* Investment summary beside the enrollment form. */
+/* Alinhamento dos quadros da inscrição e espaço para os preços. */
+.enrollment-page .enrollment-grid{grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+.enrollment-page .enrollment-intro{grid-column:1/-1;min-width:0}
+.enrollment-page .enrollment-intro h1{max-width:1000px;margin:0;color:var(--navy);font-size:clamp(2.4rem,4.5vw,3.6rem);line-height:1.08;letter-spacing:-.04em}
+.enrollment-page .enrollment-intro .hero-lead{max-width:850px;margin:20px 0 0}
+.enrollment-page .enrollment-copy{min-width:0;padding-top:0}
+.enrollment-page .enrollment-copy .class-summary{margin-top:0}
+.enrollment-page .enrollment-grid>.form-card{min-width:0;width:100%;margin:0;border-radius:20px}
+@media(min-width:1000px){.enrollment-page .enrollment-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:36px}}
 .enrollment-pricing{margin-top:28px}
-.enrollment-pricing .pricing-card{gap:20px;padding:26px;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(23,52,85,.045)}
+.enrollment-pricing .pricing-card{grid-template-columns:minmax(0,1fr);min-width:0;gap:20px;padding:26px;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(23,52,85,.045)}
+.enrollment-pricing .pricing-copy{min-width:0;max-width:none}
 .enrollment-pricing .pricing-copy h2{font-size:1.6rem;line-height:1.15}
 .enrollment-pricing .pricing-description{margin:12px 0 0;font-size:.9rem}
 .enrollment-pricing .eyebrow{margin-bottom:8px}
-.enrollment-pricing .price-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.enrollment-pricing .price-options>div{display:flex;min-width:0;flex-direction:column;align-items:flex-start;padding:18px 14px;text-align:left}
+.enrollment-pricing .price-options{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.enrollment-pricing .price-options>div{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:0;padding:22px 18px;text-align:left}
 .enrollment-pricing .payment-card-label{flex-wrap:wrap;gap:8px;font-size:.82rem;line-height:1.4}
-.enrollment-pricing .price-value{flex-wrap:wrap;gap:6px;margin:18px 0 10px}
+.enrollment-pricing .price-value{flex-direction:column;align-items:flex-start;gap:8px;margin:20px 0 14px}
 .enrollment-pricing .price-value strong{font-size:clamp(1.4rem,2.2vw,1.85rem);white-space:nowrap;letter-spacing:-.04em}
 .enrollment-pricing .price-value span{font-size:.9rem}
 .enrollment-pricing .price-options small{margin-top:auto;font-size:.78rem}
 .enrollment-pricing .price-options .featured-price{border-color:#61ad72;background:linear-gradient(145deg,#fbfefb,#edf9f0)}
 .enrollment-pricing .featured-price .price-value strong{color:#18752d}
-.enrollment-pricing .pricing-note{margin:0;font-size:.8rem}
-@media(max-width:420px){.enrollment-pricing .pricing-card{padding:22px 18px}.enrollment-pricing .price-options{grid-template-columns:1fr}.enrollment-pricing .price-value strong{font-size:1.85rem}}
+.enrollment-pricing .pricing-note{grid-column:1;margin:0;font-size:.8rem}
+@media(max-width:480px){.enrollment-page .enrollment-grid{gap:26px}.enrollment-pricing .pricing-card{padding:24px 20px}.enrollment-pricing .price-options{grid-template-columns:minmax(0,1fr)}.enrollment-pricing .price-value strong{font-size:1.85rem}}
