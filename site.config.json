@@ -1,5 +1,5 @@
 {
   "siteUrl": "https://curso-togaf.se7ti.com.br",
-  "apiBaseUrl": "",
+  "apiBaseUrl": "https://se7ti-inscricao-togaf.hadeliane.workers.dev",
   "enrollmentEndpoint": "solicitar-inscricao"
 }
