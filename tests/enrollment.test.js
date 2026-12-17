@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
+import { EventEmitter } from "node:events";
 import { buildEmail, createHandler, normalizeWhatsapp } from "../email-service/handler.js";
-import { createEmailWorker } from "../email-service/worker.js";
+import { createEmailWorker, openSmtpTlsSocket } from "../email-service/worker.js";
 
 const origin = "https://curso-togaf.se7ti.com.br";
 const payload = { name: "Maria Silva", email: "maria@example.com", whatsapp: "+351 912 345 678", company: "Empresa", website: "" };
@@ -45,6 +46,13 @@ test("falha ou ausência de aceite do provedor retorna erro", async () => {
   }
 });
 
+test("falha SMTP retorna apenas códigos operacionais, sem mensagem ou credenciais", async () => {
+  const f = fixture(async () => { throw Object.assign(new Error("private credential and connection details"), { code: "EAUTH", responseCode: 535 }); });
+  const result = await (await f.handler(request())).json();
+  assert.deepEqual(result, { success: false, code: "EMAIL_SEND_FAILED", reason: "EAUTH", smtpStatus: 535 });
+  assert.equal(JSON.stringify(result).includes("private credential"), false);
+});
+
 test("origens não autorizadas, dados inválidos e honeypot não enviam e-mail", async () => {
   const f = fixture();
   const blocked = new Request("https://email.example/solicitar-inscricao", { method: "POST", headers: { origin: "https://other.example" }, body: JSON.stringify(payload) });
@@ -69,27 +77,53 @@ test("mensagem escapa HTML inserido nos campos", () => {
   assert.match(email.html, /A &amp; B/);
 });
 
-test("worker faz somente uma chamada ao envio transacional, para info@se7ti.com.br", async () => {
+test("worker envia por SMTP TLS apenas para info@se7ti.com.br e fecha a conexão", async () => {
   const calls = [];
-  const worker = createEmailWorker(async (url, options) => {
-    calls.push({ url, body: JSON.parse(options.body) });
-    return new Response(JSON.stringify({ messageId: "test-email-id" }), { status: 201 });
+  let options, closed = false;
+  const worker = createEmailWorker(config => {
+    options = config;
+    return { sendMail: async mail => { calls.push(mail); return { messageId: "test-email-id", accepted: ["info@se7ti.com.br"] }; }, close: () => { closed = true; } };
   });
-  const response = await worker.fetch(request(), { BREVO_API_KEY: "fake-test-key", EMAIL_FROM: "SE7Ti <curso@example.com>" });
+  const response = await worker.fetch(request(), { SMTP_USER: "test-user", SMTP_PASSWORD: "fake-test-key", EMAIL_FROM: "SE7Ti <curso@example.com>" });
   assert.equal(response.status, 200);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].url, "https://api.brevo.com/v3/smtp/email");
-  assert.deepEqual(calls[0].body.to, [{ email: "info@se7ti.com.br" }]);
-  assert.equal(calls[0].body.replyTo.email, payload.email);
+  assert.equal(options.host, "smtp-relay.brevo.com");
+  assert.equal(options.port, 465);
+  assert.equal(options.secure, true);
+  assert.equal(options.requireTLS, true);
+  assert.equal(typeof options.getSocket, "function");
+  assert.equal(options.disableFileAccess, true);
+  assert.equal(options.disableUrlAccess, true);
+  assert.equal(calls[0].to, "info@se7ti.com.br");
+  assert.equal(calls[0].replyTo.email, payload.email);
+  assert.equal(closed, true);
+});
+
+test("conexão conserva o hostname e só entrega o socket após TLS verificado", async () => {
+  const socket = new EventEmitter();
+  socket.setTimeout = () => {};
+  socket.destroy = () => {};
+  let options, result;
+  await openSmtpTlsSocket((error, value) => { result = { error, value }; }, config => { options = config; return socket; });
+  assert.equal(options.host, "smtp-relay.brevo.com");
+  assert.equal(options.servername, "smtp-relay.brevo.com");
+  assert.equal(options.rejectUnauthorized, true);
+  assert.equal(result, undefined);
+  socket.emit("secureConnect");
+  assert.equal(result.error, null);
+  assert.equal(result.value.secured, true);
+  assert.equal(result.value.connection, socket);
 });
 
 test("worker não envia sem configuração e rejeita erro do provedor", async () => {
   let calls = 0;
-  const worker = createEmailWorker(async () => { calls++; return new Response('{}', { status: 401 }); });
+  let closed = false;
+  const worker = createEmailWorker(() => ({ sendMail: async () => { calls++; throw new Error("SMTP rejected"); }, close: () => { closed = true; } }));
   assert.equal((await worker.fetch(request(), {})).status, 502);
   assert.equal(calls, 0);
-  assert.equal((await worker.fetch(request(), { BREVO_API_KEY: "fake", EMAIL_FROM: "curso@example.com" })).status, 502);
+  assert.equal((await worker.fetch(request(), { SMTP_USER: "fake", SMTP_PASSWORD: "fake", EMAIL_FROM: "curso@example.com" })).status, 502);
   assert.equal(calls, 1);
+  assert.equal(closed, true);
 });
 
 async function frontend({ result = { success: true }, api = "https://email.example" } = {}) {

@@ -15,8 +15,13 @@ export async function build() {
   }
   if (!/^[a-z0-9-]+$/.test(config.enrollmentEndpoint)) throw new Error("Endpoint inválido.");
   if (output !== resolve(root, "dist")) throw new Error("Destino de build inválido.");
-  await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
+  // Keep the output directory itself: Windows/Dropbox may keep a handle on it.
+  for (const entry of await readdir(output)) {
+    const generated = resolve(output, entry);
+    if (!generated.startsWith(output + sep)) throw new Error("Destino de limpeza inválido.");
+    await rm(generated, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
   await cp(resolve(root, "public"), output, { recursive: true });
   for (const page of ["folder-curso-togaf", "inscricao-curso-togaf"]) {
     const file = resolve(output, page, "index.html");

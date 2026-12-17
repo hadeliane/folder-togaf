@@ -6,7 +6,7 @@ Os contatos não são gravados em banco de dados nem em listas de contatos. O fo
 
 ## Executar
 
-Requer Node.js 22 ou superior, sem dependências externas para desenvolvimento e testes.
+Requer Node.js 22 ou superior. A prévia e os testes usam simulação; a função de envio utiliza Nodemailer com versão fixa.
 
 ```powershell
 npm ci
@@ -45,6 +45,6 @@ A chave do Brevo fica exclusivamente na função de envio. O GitHub Pages hosped
 
 Veja [PUBLICACAO.md](docs/PUBLICACAO.md) e [INSCRICOES.md](docs/INSCRICOES.md).
 
-**Pendente:** criar o repositório, publicar a função de e-mail, configurar o remetente e a chave do Brevo e preencher `apiBaseUrl` em `site.config.json`. Esse campo está vazio para não apontar para serviços antigos. Até configurá-lo, o site informa que o envio pelo formulário está indisponível e mostra o e-mail para contato.
+**Configuração:** páginas publicadas no GitHub Pages e função SMTP implantada em `https://se7ti-inscricao-togaf.hadeliane.workers.dev`. A chave exclusiva fica criptografada na Cloudflare, sem acesso à API de contatos. O recebimento do e-mail de teste foi confirmado pela responsável em 17/12/2026.
 
-Nenhuma publicação ou mensagem real foi feita durante os testes. O aceite do Brevo não comprova entrega na caixa postal; a entrega é conferida no provedor ou no destinatário.
+Os testes automatizados não enviam mensagens reais. O aceite SMTP não comprova entrega na caixa postal; a entrega do teste de integração é conferida nos registros do Brevo.
