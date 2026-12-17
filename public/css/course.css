@@ -167,3 +167,16 @@
 .enrollment-pricing .featured-price .price-value strong{color:#18752d}
 .enrollment-pricing .pricing-note{grid-column:1;margin:0;font-size:.8rem}
 @media(max-width:480px){.enrollment-page .enrollment-grid{gap:26px}.enrollment-pricing .pricing-card{padding:24px 20px}.enrollment-pricing .price-options{grid-template-columns:minmax(0,1fr)}.enrollment-pricing .price-value strong{font-size:1.85rem}}
+
+/* International phone input: preserve the form's dimensions and focus style. */
+.enrollment-page .iti{width:100%;min-width:0;--iti-border-color:var(--line);--iti-hover-color:#edf5ff;--iti-icon-color:var(--navy);--iti-mobile-popup-margin:16px}
+.enrollment-page .iti__selected-country{cursor:pointer;border-radius:10px 0 0 10px;color:var(--navy);font-size:.94rem}
+.enrollment-page .iti__selected-country-primary{border-radius:10px 0 0 10px}
+.enrollment-page .iti__selected-dial-code{padding-right:8px}
+.enrollment-page .iti__country-selector{overflow:hidden;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(23,52,85,.16);color:var(--ink);font-family:inherit}
+.enrollment-page .iti input.iti__search-input{min-height:48px;padding:10px 38px;border:0;border-radius:0;font-size:16px;box-shadow:none}
+.enrollment-page .iti__country{min-height:44px;white-space:normal;font-size:.94rem;line-height:1.4}
+.enrollment-page .iti__dial-code{white-space:nowrap}
+.enrollment-page .iti__close-button{min-width:44px;min-height:44px}
+.enrollment-page .iti--fullscreen-popup .iti__country-selector{max-width:100%}
+@media(max-width:480px){.enrollment-page .field input{font-size:16px}}

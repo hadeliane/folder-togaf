@@ -1,3 +1,6 @@
+import intlTelInput from "../vendor/intl-tel-input/js/intlTelInput.mjs";
+import pt from "../vendor/intl-tel-input/js/locale/pt.js";
+
 const form = document.getElementById("course-interest-form");
 const success = document.getElementById("interest-success");
 const submitButton = document.getElementById("submit-interest");
@@ -12,32 +15,29 @@ const fields = {
   whatsapp: { input: document.getElementById("interest-whatsapp"), error: document.getElementById("whatsapp-error") },
 };
 
-function normalizeWhatsapp(value) {
-  const input = String(value || "").trim();
-  if (!/^(?:\+|00)[\d\s().-]+$/.test(input)) return null;
-  const international = input.replace(/^00/, "+");
-  const normalized = `+${international.replace(/\D/g, "")}`;
-  return /^\+[1-9]\d{7,14}$/.test(normalized) ? normalized : null;
-}
-
-// Apply a Brazilian mask only to +55; other countries keep their full
-// international number without a fixed Brazilian length or area code.
-fields.whatsapp.input.addEventListener("blur", () => {
-  const normalized = normalizeWhatsapp(fields.whatsapp.input.value);
-  if (!normalized) return;
-  fields.whatsapp.input.value = normalized.replace(
-    /^\+55(\d{2})(\d{4,5})(\d{4})$/,
-    "+55 ($1) $2-$3"
-  );
+const phone = intlTelInput(fields.whatsapp.input, {
+  initialCountry: "br",
+  countryOrder: ["br", "ao", "mz", "pt"],
+  countryNameLocale: "pt-BR",
+  uiTranslations: { ...pt, searchPlaceholder: "Pesquisar país ou DDI" },
+  countrySearch: true,
+  countrySelectorMode: "AUTO",
+  separateDialCode: true,
+  showFlags: true,
+  formatAsYouType: true,
+  loadUtils: () => import("../vendor/intl-tel-input/js/utils.js"),
 });
+// Handle loading failure immediately, including before the first submission.
+const phoneReady = phone.promise.then(() => true, () => false);
+fields.whatsapp.input.addEventListener("countrychange", () => setError("whatsapp", ""));
 
 function setError(key, message) { fields[key].error.textContent = message; fields[key].input.setAttribute("aria-invalid", message ? "true" : "false"); }
 function validate() {
   let valid = true;
-  const name = fields.name.input.value.trim(), email = fields.email.input.value.trim(), whatsapp = normalizeWhatsapp(fields.whatsapp.input.value);
+  const name = fields.name.input.value.trim(), email = fields.email.input.value.trim();
   setError("name", name.length >= 2 ? "" : "Informe seu nome.");
   setError("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Informe um e-mail válido.");
-  setError("whatsapp", whatsapp ? "" : "Informe +, o código do país e o número. Exemplos: +55 21 99999-9999 ou +351 912 345 678.");
+  setError("whatsapp", phone.isValidNumber() && !phone.getExtension() ? "" : "Informe um WhatsApp válido para o país selecionado, sem ramal.");
   for (const field of Object.values(fields)) if (field.error.textContent) valid = false;
   if (!valid) Object.values(fields).find((field) => field.error.textContent)?.input.focus();
   return valid;
@@ -47,10 +47,11 @@ for (const [key, field] of Object.entries(fields)) field.input.addEventListener(
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault(); formError.textContent = "";
-  if (!validate()) return;
   submitButton.disabled = true; submitButton.textContent = "Enviando...";
-  const payload = { name: fields.name.input.value, email: fields.email.input.value, whatsapp: normalizeWhatsapp(fields.whatsapp.input.value), company: document.getElementById("interest-company").value, website: document.getElementById("interest-website").value };
   try {
+    if (!await phoneReady) throw new Error("PHONE_UNAVAILABLE");
+    if (!validate()) return;
+    const payload = { name: fields.name.input.value, email: fields.email.input.value, whatsapp: phone.getNumber(), company: document.getElementById("interest-company").value, website: document.getElementById("interest-website").value };
     if (!apiBase) throw new Error("SERVICE_NOT_CONFIGURED");
     const response = await fetch(`${apiBase}/${endpoint}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) });
     const result = await response.json().catch(() => ({}));
@@ -59,6 +60,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Course interest submission failed", { code: error.message, status: error.status });
     const messages = {
+      PHONE_UNAVAILABLE: "Não foi possível carregar o campo de telefone. Atualize a página e tente novamente ou escreva para info@se7ti.com.br.",
       RATE_LIMITED: "Recebemos várias tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
       INVALID_PAYLOAD: "Alguns dados não puderam ser validados. Confira os campos e tente novamente.",
       EMAIL_SEND_FAILED: "Não conseguimos enviar sua solicitação por e-mail. Seus dados continuam preenchidos; tente novamente em alguns instantes.",

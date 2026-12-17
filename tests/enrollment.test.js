@@ -126,23 +126,33 @@ test("worker não envia sem configuração e rejeita erro do provedor", async ()
   assert.equal(closed, true);
 });
 
-async function frontend({ result = { success: true }, api = "https://email.example" } = {}) {
+async function frontend({ result = { success: true }, api = "https://email.example", phoneValid = true, phoneLoadFails = false } = {}) {
   const elements = {}, calls = [];
   const document = {
     getElementById(id) { return elements[id] ??= { value: "", hidden: false, textContent: "", events: {}, addEventListener(name, fn) { this.events[name] = fn; }, setAttribute() {}, focus() {}, scrollIntoView() {}, querySelector() { return { focus() {} }; } }; },
     querySelector(selector) { return { content: selector.includes("api-base-url") ? api : "solicitar-inscricao" }; }
   };
-  const context = vm.createContext({ document, location: { hostname: "curso-togaf.se7ti.com.br" }, console: { error() {} }, AbortSignal, fetch: async (url, options) => { calls.push({ url, body: JSON.parse(options.body) }); if (result instanceof Error) throw result; return { ok: result.success, json: async () => result }; } });
-  vm.runInContext(await readFile(new URL("../public/js/course-enrollment.js", import.meta.url), "utf8"), context);
+  const intlTelInput = input => ({ promise: phoneLoadFails ? Promise.reject(new Error("unavailable")) : Promise.resolve(), isValidNumber: () => phoneValid, getExtension: () => "", getNumber: () => normalizeWhatsapp(input.value) });
+  const context = vm.createContext({ document, intlTelInput, pt: {}, location: { hostname: "curso-togaf.se7ti.com.br" }, console: { error() {} }, AbortSignal, fetch: async (url, options) => { calls.push({ url, body: JSON.parse(options.body) }); if (result instanceof Error) throw result; return { ok: result.success, json: async () => result }; } });
+  const script = (await readFile(new URL("../public/js/course-enrollment.js", import.meta.url), "utf8")).replace(/^import .*;\r?\n/gm, "");
+  vm.runInContext(script, context);
   for (const [id, value] of [["interest-name", payload.name], ["interest-email", payload.email], ["interest-whatsapp", payload.whatsapp]]) elements[id].value = value;
   return { context, elements, calls, submit: () => elements["course-interest-form"].events.submit({ preventDefault() {} }) };
 }
 
-test("navegador e servidor validam números internacionais sem máscara brasileira obrigatória", async () => {
-  const f = await frontend();
+test("servidor aceita números internacionais em E.164", async () => {
   for (const [input, expected] of [["+55 (21) 99999-9999", "+5521999999999"], ["+351 912 345 678", "+351912345678"], ["+1 202 555 0123", "+12025550123"], ["0044 20 7946 0958", "+442079460958"], ["+1234567890123456", null], ["+012345678", null], ["21999999999", null], ["+351abc912345678", null]]) {
     assert.equal(normalizeWhatsapp(input), expected);
-    assert.equal(f.context.normalizeWhatsapp(input), expected);
+  }
+});
+
+test("telefone inválido ou falha de carregamento impedem envio e liberam nova tentativa", async () => {
+  for (const options of [{ phoneValid: false }, { phoneLoadFails: true }]) {
+    const f = await frontend(options); await f.submit();
+    assert.equal(f.calls.length, 0);
+    assert.equal(f.elements["course-interest-form"].hidden, false);
+    assert.equal(f.elements["submit-interest"].disabled, false);
+    assert.ok(f.elements["form-error"].textContent || f.elements["whatsapp-error"].textContent);
   }
 });
 

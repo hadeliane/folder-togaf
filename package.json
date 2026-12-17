@@ -4,11 +4,19 @@
   "private": true,
   "type": "module",
   "description": "Hotsite independente do curso TOGAF da SE7Ti",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "check": "npm test && npm run build"
+    "check": "npm test && npm run build",
+    "vendor:phone": "node scripts/vendor-phone.mjs",
+    "test:browser": "node scripts/phone-browser.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "intl-tel-input": "29.5.13"
   }
 }

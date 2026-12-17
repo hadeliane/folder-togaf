@@ -8,7 +8,8 @@
   <meta name="robots" content="index,follow">
   <title>Inscrição - Curso sobre o Padrão TOGAF® | SE7Ti</title>
   <meta name="description" content="Solicite contato da SE7Ti para participar da próxima turma do curso oficial sobre o Padrão TOGAF®.">
-  <link rel="stylesheet" href="../css/course.css?v=20261216-inscricao-2">
+  <link rel="stylesheet" href="../vendor/intl-tel-input/css/intlTelInput.css">
+  <link rel="stylesheet" href="../css/course.css?v=20261217-telefone">
 </head>
 <body class="enrollment-page">
   <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
@@ -64,7 +65,7 @@
           <form id="course-interest-form" novalidate>
             <div class="field"><label for="interest-name">Nome</label><input id="interest-name" name="name" type="text" maxlength="120" autocomplete="name" required><p class="field-error" id="name-error"></p></div>
             <div class="field"><label for="interest-email">E-mail</label><input id="interest-email" name="email" type="email" maxlength="254" autocomplete="email" required><p class="field-error" id="email-error"></p></div>
-            <div class="field"><label for="interest-whatsapp">WhatsApp com código do país</label><input id="interest-whatsapp" name="whatsapp" type="tel" maxlength="40" inputmode="tel" autocomplete="tel" placeholder="+55 21 99999-9999" aria-describedby="whatsapp-help whatsapp-error" required><p class="field-help" id="whatsapp-help">Use + e o código do país. Exemplos: Brasil +55 21 99999-9999, Portugal +351 912 345 678 ou EUA +1 202 555 0123.</p><p class="field-error" id="whatsapp-error"></p></div>
+            <div class="field"><label for="interest-whatsapp">WhatsApp</label><input id="interest-whatsapp" name="whatsapp" type="tel" maxlength="40" inputmode="tel" autocomplete="tel" aria-describedby="whatsapp-help whatsapp-error" required><p class="field-help" id="whatsapp-help">Selecione o país e informe seu número com o código de área, quando houver. Brasil +55, Angola +244 e Moçambique +258 estão entre as primeiras opções.</p><p class="field-error" id="whatsapp-error" aria-live="polite"></p></div>
             <div class="field"><label for="interest-company">Empresa <span class="optional">opcional</span></label><input id="interest-company" name="company" type="text" maxlength="160" autocomplete="organization"></div>
             <div class="honeypot" aria-hidden="true"><label for="interest-website">Não preencha este campo</label><input id="interest-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <p class="consent-copy">Ao enviar seus dados, a SE7Ti entrará em contato com você para dar encaminhamento à sua inscrição. Consulte a <a href="https://www.se7ti.com.br/_files/ugd/bc7a3b_34c67d408b0647ee845038669d5ea2e0.pdf" target="_blank" rel="noopener">Política de Privacidade</a>.</p>

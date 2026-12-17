@@ -48,3 +48,20 @@ Veja [PUBLICACAO.md](docs/PUBLICACAO.md) e [INSCRICOES.md](docs/INSCRICOES.md).
 **Configuração:** páginas publicadas no GitHub Pages e função SMTP implantada em `https://se7ti-inscricao-togaf.hadeliane.workers.dev`. A chave exclusiva fica criptografada na Cloudflare, sem acesso à API de contatos. O recebimento do e-mail de teste foi confirmado pela responsável em 17/12/2026.
 
 Os testes automatizados não enviam mensagens reais. O aceite SMTP não comprova entrega na caixa postal; a entrega do teste de integração é conferida nos registros do Brevo.
+
+## WhatsApp internacional
+
+O formulário utiliza `intl-tel-input` 29.5.13, com arquivos e bandeiras hospedados no próprio site, sem CDN ou consulta de localização. O Brasil é a seleção inicial; Brasil, Angola, Moçambique e Portugal aparecem primeiro. A pesquisa aceita nomes em português e DDI, mantendo os demais países disponíveis.
+
+O número é formatado conforme o país e enviado no padrão E.164 (por exemplo, `+244923123456` ou `+258821234567`). A validação não confirma a existência de uma conta no WhatsApp. Não há gravação de contatos em banco: o serviço continua encaminhando a solicitação exclusivamente por e-mail.
+
+Para testar o componente em navegador, com telas de 360, 390, 768 e 1280 pixels:
+
+```powershell
+npx playwright install chromium
+npm run test:browser
+```
+
+Os testes iniciam uma prévia na porta 3012 e verificam busca por nome/DDI, números de Brasil, Angola, Moçambique, Portugal e EUA, transmissão em E.164, erros e largura do campo. Os envios são simulados localmente. Capturas ficam em `test-artifacts/`, fora da publicação.
+
+Para atualizar a biblioteca, altere a versão fixa da dependência, execute `npm run vendor:phone` e repita `npm run check` e `npm run test:browser`. Inclua `public/vendor/intl-tel-input/` (inclusive a licença MIT) na atualização do repositório.
